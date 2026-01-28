@@ -1,0 +1,347 @@
+/* GENERAL */
+@import url(//fonts.googleapis.com/css?family=Open+Sans:800,700,600,500,400,300);
+
+@media (min-width: 1200px) {
+    .container {
+        width: 1054px;
+    }
+}
+.logo {
+    margin-top: 14px;
+}
+.whole-background {
+    width: 100%;
+    max-width: 100%;        
+}
+.container-right{    
+    float: right
+}
+.btn.btn-inverse{
+    background: #363636;
+    color: #FFF;
+}
+.btn.btn-inverse:hover {
+    background: #111;
+}
+.title-section {
+    font-size: 21px;
+    border-bottom: 2px solid #EBEBEB;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.reset-padding {
+    padding: 0;
+}
+/* GENERAL */
+/* HEADER */
+header .toolbar-background {
+    background: #E7E6E6;    
+}
+header .toolbar {
+    min-height: 30px;
+    line-height: 32px;
+}
+header .toolbar .select2-container .select2-choice {
+    border: none;
+    background: none;
+    padding-left: 30px;
+}
+header .toolbar .select2-container .select2-choice abbr {
+    border: none;
+    background: none;
+}
+header .toolbar .btn {
+    height: 22px;
+    font-size: 14px;
+    padding: 0 8px;
+    margin-left: 30px;    
+    margin-top: -4px;
+}
+header .header {
+    clear: both;
+    height: 126px;
+    line-height: 126px;    
+}
+header .form-search .form-control {
+    display: inline;
+    max-width: 310px;
+    margin-left: 14px;
+    font-size: 16px;
+    border: 1px solid #CCC;
+    height: 35px;
+}
+header .header .form-search .input-group-btn {
+    position: absolute;
+    right: 40px;
+    top: 0;
+}
+header .header .form-search .btn.btn-default {
+    border: none;
+    color: #1A75CE;
+    font-size: 30px;
+    padding: 0;
+    height: 32px;
+}
+header .header .btn.btn-primary{
+    font-size: 20px;
+    font-weight: 600;
+    height: 50px;
+}
+header .navbar.navbar-default.nav-sub.sub-nav {
+    clear: both;
+    background: #757575;    
+    border: 0;    
+}
+header .navbar-default .navbar-nav > li {
+    background: #FFA402;
+    width: 102px;
+    border-left: 1px solid #FFF;    
+}
+header .navbar-default .navbar-nav > li:last-child {    
+    width: 106px;
+    border-right: 1px solid #FFF;
+}
+header .navbar-default .navbar-nav > li > a {
+    font-size: 11px;
+    padding: 0;
+    text-align: center;
+    color: #FFF;
+}
+header .navbar-default .navbar-nav > li > a i {
+    font-size: 28px;
+    display: block;
+    clear: both;
+    text-align: center;
+    padding-top: 8px 
+}
+.navbar-default .navbar-collapse, .navbar-default .navbar-form {
+    margin: 0;
+    padding: 0
+}
+header .navbar-nav {
+    margin: 0;
+}
+header .advertise {
+    float: right;
+    margin: 20px 12px 0 0;
+}
+/* HEADER */
+/* SHOW-CASE */
+.title-showcase {
+    font-size: 15px;
+    color: #787878;
+    border-bottom: 2px solid #D5D4D4;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+}
+.container-showcase {
+    border-right: 2px solid #D5D4D4;    
+    margin-bottom: 30px;
+}
+.container-showcase:hover{
+    background: #F2F2F2;
+    transition: background 0.6s linear 0.1s;
+    border-bottom: 3px solid #FFA402;
+}
+.container .row .container-showcase:last-child {
+    border-right: none;
+}
+.container-showcase a:hover {
+    text-decoration: none;  
+}
+.image img{        
+    display: block;
+    max-width: 230px;    
+    max-height: 156px;
+    margin: 0 auto;
+}
+.image {
+    display: table-cell;
+    width: 250px;    
+    height: 156px;
+    vertical-align: middle;
+    margin-bottom: 20px;
+}        
+.title-shop{
+    font-size: 17px;
+    line-height: 24px;
+    color: #FFA402;
+    font-weight: bold;
+    display: block;
+    padding-top: 10px
+}
+p.description-showcase {
+    clear: both;
+    display: block;    
+    padding-left: 30px;
+    color: #787878;
+    background: url('../image/icons/mini-balloon.png') no-repeat;
+}
+.city-​​state {
+    clear: both;
+    display: block;
+}
+/* SHOW-CASE */
+/* VALIDATE-COD */
+.validate-code {
+    margin-bottom: 30px;
+}
+/* VALIDATE-COD */
+/* FOOTER */ 
+footer .footer{
+    background: #F7F7F7;    
+}
+footer .footer .container{
+    border-top: 1px solid #FFCE01;
+}
+footer .footer ul.list-unstyled li.footer-title{
+    color: #444;
+    font-size: 1.17em;
+    border-bottom: 1px dotted #C2C2C2;
+    padding: 10px 0;
+    margin-bottom: 10px;
+}
+footer .footer ul.list-unstyled a{
+    color: #9c9c9c;
+    font-size: 16px;
+    border-bottom: 0;
+    font-family: Arial;
+}
+footer .footer ul.list-unstyled a{
+    color: #9c9c9c;
+    font-size: 11px;
+    border-bottom: 0;
+    font-family: Arial;    
+}
+footer .footer ul.list-unstyled a:hover{
+    color: #417ffd;
+    text-decoration: none;
+}
+footer .sub-footer{
+    background: #EDEDED;    
+}
+footer .sub-footer .company{
+    font-size: 12px; 
+    padding-top: 10px;
+    color: #757575;
+    margin-right: 30px;
+}
+/* FOOTER */ 
+/* RESULT */
+.result {
+    border-bottom: 1px dotted #d6d6d6;
+    height: 130px;    
+}
+.title-showcase-result {
+    margin-bottom: 0
+}
+.result .title-shop {
+    padding-top: 0;
+    margin: 12px 0 0 0;
+}
+.result .image {
+    height: 130px
+}
+.result .contact-phone {
+    font-size: 16px;
+    text-align: center;
+    margin: 12px 0 0 0;
+}
+.result .contact-phone .phone{
+    font-size: 16px;
+    font-weight: bold;
+    clear: both;
+    margin-bottom: 10px;
+}
+.result p{
+    margin-bottom: 0;
+    color: #000;
+}
+p.address {
+    color: #858585;
+}
+/* RESULT */
+/* SHOWCASE */
+.showcase .image {
+    width: 200px;
+    height: 150px;
+}
+.showcase .image img {
+    float: left;
+    max-width: 200px;
+    max-height: 150px;
+}
+.showcase p.description-showcase {
+    clear: none;
+    padding-left: 0;    
+    background: none;
+}
+.showcase i {
+    font-size: 20px;
+    float: left;
+    text-align: center;
+    padding-right: 6px;
+}
+.divider {
+    color: #cccccc;
+    padding: 0 10px;
+}
+.discount-coupon {
+    height: 50px;
+    background: #eee;
+}
+.discount-coupon h1 {
+    line-height: 50px;
+}
+.showcase .title-shop {
+    font-size: 22px;
+    padding-top: 0;
+}
+/* SHOWCASE */
+/*FORMS-PAYMENTS*/
+.forms-payments {
+    padding-right: 0;
+}
+.forms-payments .col-md-3{
+    margin-bottom: 20px;
+}
+/*FORMS-PAYMENTS*/
+/*CONTACTS*/
+.contacts {
+    height: 50px;
+}
+.contacts a {
+    padding-right: 10px;
+}
+.contacts i {
+    float: none;
+    font-size: 14px;
+    padding: 0;
+}
+/*CONTACTS*/
+/* CARROSSEL */
+/*
+.contacts-carousel {
+    overflow: hidden;
+}
+.contacts-carousel ul {
+    margin: 0;
+    padding: 0;
+    width: 99991px;
+    display: block;
+}
+.contacts-carousel li {
+    float: left;
+    display: block;
+    padding: 10px 10px 0 0;
+}
+.contacts-carousel li:last-child {
+    background: #000;
+    padding: 10px;
+}
+.contacts-carousel li img {
+    height: 50px;
+    cursor: pointer;
+}
+*/
+/* CARROSSEL */

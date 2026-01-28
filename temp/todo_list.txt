@@ -1,0 +1,69 @@
+-> Encriptar as passwords dos anunciantes e dos distribuidores na aplicação SA.
+
+-> Apagar da pasta files as imagens com número 24 e 25.
+
+-> Criar na aplicação SA, as tabelas:
+	+ distribuidor
+	- historico_distribuidor
+	+ rel_distribuidor_contato
+	- historico_rel_distribuidor_contato
+	- pedido
+	- historico_pedido
+	+ pacote
+
+-> Criar os triggers para preencher as tabelas de histórico mencionadas acima.
+
+-> Alterar os procedimentos de criar e apagar contatos de modo a terem em conta os contatos dos distribuidores (SA).
+
++> Acrescentar ao procedimento de migração, a criação dos contatos dos distribuidores (SA).
+	
++> Alterar a tabela código (SA) (criar um apontador para a tabela distribuidor).
+
+-> Migração de distribuidores entre SA e S218 (com web service):
+	+ criar o procedimento distribuidor_inserir_migracao no SA;
+	+ criar função migracao no serviço do SA;
+	- criar script no lado do S218 para criar os distribuidores que ainda não existem no SA (a função fica na classe SuperAmarelas).
+
+-> Quando se cadastram utilizadores no SA ou no S218, é necessário verificar na base de dados oposta, através de web service, se já existe algum usuário com o mesmo username:
+	- FEITO no S218.
+	- PARCIALMENTE FEITO NO SA (Já existe o método no s218, falta criar a chamada no SA).
+
+-> Desligar os triggers das tabelas antes de correr o procedimento de migração, para não preencher o histórico (SA).
+
+-> Os triggers de delete da foto e rel_foto_tag para criar o histórico têm um erro de deadlock (por enquanto ainda não estão a funcionar).
+
+-> Criar um trigger de update para a tabela foto, de modo a criar histórico de update da descrição da foto (SA).
+
+-> É necessário alterar as uri's das vitrines já existentes, depois do processo de migração (SA).
+
++> Discutir o prazo de validade do código (SA).
+
++> Um distribuidor que não está ativo pode-se logar na central dele?
+	Não.
+
++> Como saber qual é o patrocinador de um distribuidor no momento em que o último se registra?
+	- Através de username.
+
++> Quando um distribuidor se regista, vai ter um pacote inicial?
+	- Sim.
+
++> Alterar o procedimento distribuidor_inserir.
+
++> Alterar o procedimento distribuidor_verificar.
+
++> Alterar a tabela código e os procedimentos codigo_inserir e codigo_validar.
+
++> Alterar o procedimento migração na parte dos códigos.
+
+-> Inserir a parte do pré_cadastro no procedimento de migração.
+
+-> A tabela pedido vai que ter mais campos, por causa do ficheiro de retorno.
+
+-> Criar tabela de historico para a tabela pedido, e trigger (ter cuidado pois é inserido o pedido e depois feito um update).
+
+-> Testar o procedimento de migração.
+
+-> Depois de criar o distribuidor, é necessário chamar o web service do s218 para criá-lo lá.
+   Falta saber como dar o dinheiro e ponto unilevel no lado do s218.
+   E falta saber se gravamos de volta no SA o id do revendedor na tabela de distribuidor, ou se se deixa a null.
+   Quando se envia os parâmetros para o s218, o que fazer com aqueles casos em que o identificador do patrocinador é null?

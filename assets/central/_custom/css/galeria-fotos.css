@@ -1,0 +1,22 @@
+p {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 200;
+}
+.portlet-body i {
+    font-size: 30px;
+}
+.portlet .form-horizontal .form-actions {
+    padding-left: 0px !important;
+}
+.portlet-body i {
+    font-size: 17px;
+}
+.container-image {
+    width: 148px;
+    display: table-cell;
+    vertical-align: middle;
+    height: 134px;
+    border: 1px solid #e1e1e1;
+    cursor: move;
+}

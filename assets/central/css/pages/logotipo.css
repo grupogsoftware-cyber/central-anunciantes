@@ -1,0 +1,40 @@
+#remove_logo{
+  position: relative;
+  top: 5px;
+  left: -201px;
+}
+#add_logo{
+ float: right;
+}
+#logo{
+  border: 1px dashed #000;
+}
+.add_icon{
+ width: 185px;
+ height: 149px;
+}
+#icon-camera{
+width: 182px;
+height: 149px;
+
+float: right;  
+}
+#inp_log{
+  width: 1px;
+  height: 1px;
+}
+#btn_remover{
+  background-color: red;
+  color: #fff;
+  width: 25px;
+  height: 25px;
+  padding-left: 6px;
+  padding-top: -2px;
+  
+  left: -100px;
+  font-size: 20px;
+border-radius: 90;
+  -webkit-border-radius: 120px;
+-moz-border-radius: 120px;
+border-radius: 120px;
+}

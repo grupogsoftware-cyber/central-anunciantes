@@ -1,0 +1,261 @@
+.container{
+    width: auto;
+    padding-left: 0;
+}
+.sub{
+    width: 150px;
+    height: 168px;
+    margin: 6px; 
+    margin: 5px 6px;
+    float: left;
+    position: relative;
+    display: block;
+    background: #FFF;
+}
+.sub .btn{
+    width: 99%;
+}
+
+.sub img{
+    width: 100%;
+    max-height: 134px;
+    margin: auto;
+    vertical-align: middle;
+    display: block;
+}
+/*@media (min-width: 480px) and (max-width: 770px) {*/
+
+@media (min-width: 1220px)  {
+    .imgcapa {
+        width: 300% !important;
+        display: table-cell;
+        vertical-align: middle;
+        height: 134px;   
+        cursor: move;
+    }
+    .imgcapa img{
+        width: 300% !important;
+        max-height: 134px;
+        margin: auto;
+        vertical-align: middle;
+        display: block; 
+    }
+    .btndelcapa{
+        position: relative;
+        left: 910px;
+        top: 5px;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1220px) {
+    .imgcapa {
+        width: 283% !important;
+        display: table-cell;
+        vertical-align: middle;
+        height: 134px;   
+        cursor: move;
+    }
+    .imgcapa img{
+        width: 283% !important;
+        max-height: 134px;
+        margin: auto;
+        vertical-align: middle;
+        display: block; 
+    }
+    .btndelcapa{
+        position: relative;
+        left: 910px;
+        top: 5px;
+    }
+    .btndelcapa{
+        position: relative;
+        left: 850px !important;
+    }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+    .imgcapa {
+        width: 230% !important;
+        display: table-cell;
+        vertical-align: middle;
+        height: 134px;   
+        cursor: move;
+    }
+    .imgcapa img{
+        width: 230% !important;
+        max-height: 134px;
+        margin: auto;
+        vertical-align: middle;
+        display: block; 
+    }
+    .btndelcapa{
+        position: relative;
+        left: 910px;
+        top: 5px;
+    }
+    .btndelcapa{
+        position: relative;
+        left: 672px !important;
+    }
+}
+@media (min-width: 481px) and (max-width: 767px) {
+    .imgcapa {
+        width: 195% !important;
+        display: table-cell;
+        vertical-align: middle;
+        height: 134px;   
+        cursor: move;
+    }
+    .imgcapa img{
+        width: 195% !important;
+        max-height: 134px;
+        margin: auto;
+        vertical-align: middle;
+        display: block; 
+    }
+    .btndelcapa{
+        position: relative;
+        left: 910px;
+        top: 5px;
+    }
+    .btndelcapa{
+        position: relative;
+        left: 562px !important;
+    }
+}
+.container-image {
+    width: 148px;
+    display: table-cell;
+    vertical-align: middle;
+    height: 134px;
+    border: 1px dashed #000;
+    cursor: move;
+}
+.sub:first-child .container-image {
+    width: 312px;
+    height: 312px;
+    background-color: #eee;
+}
+.sub:first-child{
+    width: 315px;
+    height: auto;
+    margin-left: 0;
+}
+
+.sub:first-child img{
+    width: 100%;    
+    max-height: 312px;
+    margin: auto;
+}
+
+.fa.fa-times.deletar{
+    float: right;
+    background: #E83030;
+    color: #FFF;
+    cursor: pointer;
+    -moz-border-radius: 90px; /* Para Firefox */
+    -webkit-border-radius: 90px; /*Para Safari e Chrome */
+    border-radius: 90px; /* Para Opera 10.5+*/
+    position: absolute;
+    right: 5px;
+    top: 2px;
+    width: 26px;
+    height: 26px;
+    padding: 6px 7px
+}
+.fa.fa-times.deletar:hover{
+    background: #000;
+}
+
+.upload{
+    /*border: 2px dashed #ead585;*/
+    background-image: url('../img/camera-add-icon.png');
+    background-position:center;
+    background-size: 80%;
+    background-repeat: no-repeat;
+    width: 150px;
+    height: 168px;
+    background-color: #eee;  
+    float: left;
+    margin: 6px;
+    cursor: pointer;
+}
+
+.upload-video-icon{
+    background-image: url('../img/video-add-plus.png');
+    background-position:center;
+    background-size: 80%;
+    background-repeat: no-repeat;
+    width: 250px;
+    height: 348px;
+    background-color: #eee;  
+    float: left;
+    margin: 6px;
+    cursor: pointer;
+}
+
+#contador{
+    position: relative;
+    top: 25px;
+    left: 2px;
+    font-size: 12px;
+    text-align: center;
+    width: 146px;
+    height: 30px;
+    cursor: pointer;
+    border-style: ridge;
+    
+
+}
+
+.uploadlogotipo{
+    border: 1px dashed #000;
+    background-image: url('../img/camera-add-icon.png');
+    background-position:center;
+    background-size: 80%;
+    background-repeat: no-repeat;
+    width: 312px;
+    height: 312px;
+    background-color: #eee;  
+    float: left;
+    margin: 6px;
+    cursor: pointer;
+}
+
+.sub-placeholder{
+    border: 1px solid #ddd;
+    width: 150px;
+    height: 174px;
+    background-color: #eee;
+    float: left;
+}
+.sub-placeholder:first-child{
+    border: 1px solid #ddd;
+    width: 315px;
+    height: 356px;
+    background-color: #eee;
+}
+/*PARTNERS*/
+
+/*PARTNERS*/
+.partners .sub .container-image {
+    border: 1px dashed #000;
+    cursor: auto
+}
+.partners .sub:first-child .container-image {
+    width: 148px;
+    height: 134px;    
+}
+.partners .sub:first-child{
+    width: 150px;
+    height: 168px;
+    margin-left: 0;
+}
+
+.partners .sub:first-child img{
+    width: 100%;    
+    max-height: 134px;
+    margin: auto;
+}
+.partners .upload {
+    height: 134px;
+}

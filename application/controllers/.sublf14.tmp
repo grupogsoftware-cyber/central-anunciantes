@@ -1,0 +1,195 @@
+<?php
+
+if (!defined('BASEPATH'))
+    exit('No direct script access allowed');
+
+class Ajax extends Super_Controller {
+
+    function __construct() {
+        parent::__construct();
+        $this->load->model('GaleriaModel', '', TRUE);
+        $this->load->model('VitrineModel', '', TRUE);
+        $this->load->model('CategoriaModel', '', TRUE);
+        $this->load->library('image_upload');
+    }
+
+// ### GALERIA DE FOTOS ### //
+    public function fotos() {
+        echo json_encode($this->GaleriaModel->selecionar($this->VitrineModel->vitrine_id()));
+    }
+    public function adicionar_foto() {
+        if ($this->input->is_post()) {
+            $files = $_FILES;
+            $files_count = count($_FILES['file']['name']);
+            $files_location = array();
+            for ($i = 0; $i < $files_count; $i++) {
+                $_FILES['userfile']['name'] = $files['file']['name'][$i];
+                $_FILES['userfile']['type'] = $files['file']['type'][$i];
+                $_FILES['userfile']['tmp_name'] = $files['file']['tmp_name'][$i];
+                $_FILES['userfile']['error'] = $files['file']['error'][$i];
+                $_FILES['userfile']['size'] = $files['file']['size'][$i];
+
+                $upload = $this->image_upload->upload_resize('userfile', 800, 600, TRUE);
+                if ($upload['success'] !== FALSE) {
+                    $resultado = $this->GaleriaModel->inserir($upload['content']);
+                    if ($resultado['message'] == 'db_success_photo_insert') {
+                        $files_location[] = array('src' => base_url(UPLOAD_PATH . $upload['content']), 'id' => $resultado['id']);
+                    } else {
+                        $this->image_upload->delete($upload['content']);
+                    }
+                }
+            }
+            echo json_encode($files_location);
+        }
+    }
+    public function remover_foto() {
+        $id = $this->input->post('id');
+        $resultado = $this->GaleriaModel->remover($id);
+        $result = $this->image_upload->delete($resultado['localizacao']);
+        echo $result;
+    }
+    public function alterar_ordem_foto() {
+        $foto_id = $this->input->post('image_id');
+        $ordem_old = $this->input->post('ordem_old');
+        $ordem_new = $this->input->post('ordem_new');
+        echo $this->GaleriaModel->alterar_ordem($foto_id, $ordem_old, $ordem_new);
+    }
+
+
+
+//################## LOGOTIPO ######################//
+    public function logotipo() {// nada acontece
+        echo json_encode($this->LogotipoModel->selecionar($this->VitrineModel->vitrine_id()));
+    }
+    public function adicionar_logotipo() {
+        if ($this->input->is_post()) {
+            $files = $_FILES;
+            $files_count = count($_FILES['file']['name']);
+            $files_location = array();
+            for ($i = 0; $i < $files_count; $i++) {
+                $_FILES['userfile']['name'] = $files['file']['name'][$i];
+                $_FILES['userfile']['type'] = $files['file']['type'][$i];
+                $_FILES['userfile']['tmp_name'] = $files['file']['tmp_name'][$i];
+                $_FILES['userfile']['error'] = $files['file']['error'][$i];
+                $_FILES['userfile']['size'] = $files['file']['size'][$i];
+
+                $upload = $this->image_upload->upload_resize('userfile', 800, 600, TRUE);
+                if ($upload['success'] !== FALSE) {
+                    $resultado = $this->LogotipoModel->inserir($upload['content']);
+                    if ($resultado['message'] == 'db_success_photo_insert') {
+                        $files_location[] = array('src' => base_url(UPLOAD_PATH . $upload['content']), 'id' => $resultado['id']);
+                    } else {
+                        $this->image_upload->delete($upload['content']);
+                    }
+                }
+            }
+            echo json_encode($files_location);
+        }
+    }
+    public function remover_logotipo() {
+        $id = $this->input->post('id');
+        $resultado = $this->LogotipoModel->remover($id);
+        $result = $this->image_upload->delete($resultado['localizacao']);
+        echo $result;
+    }
+    public function visualizar_informacoes_logotipo() {
+        $id_imagem = $this->input->post('id');
+        $result = $this->logotipomodel->tags($id_imagem);
+        $nomes = array();
+        if (is_array($result)) {
+            foreach ($result as $tag) {
+                $nomes[] = $tag['nome'];
+            }
+        }
+        $tags = implode(',', $nomes);
+        $informacoes = $this->logotipomodel->informacao($id_imagem);
+        echo json_encode(array('tags' => $tags, 'descricao' => $informacoes['descricao']));
+    }
+    public function alterar_ordem_logotipo() {
+        $foto_id = $this->input->post('image_id');
+        $ordem_old = $this->input->post('ordem_old');
+        $ordem_new = $this->input->post('ordem_new');
+        echo $this->logotipomodel->alterar_ordem($foto_id, $ordem_old, $ordem_new);
+    }
+
+
+//################## PARCEIRO ######################//
+    public function parceiros() {
+        echo json_encode($this->VitrineModel->parceiros());
+    }
+    
+    public function adicionar_parceiro() {
+        if ($this->input->is_post()) {
+            $config['upload_path'] = '.' . UPLOAD_PATH . date("Y/m/d/") . $this->get_user_data("anunciante_id");
+            $config['allowed_types'] = 'gif|jpg|png|jpeg';
+            $config['max_size'] = '1024';
+            $config['file_name'] = md5(microtime() . $this->get_user_data("anunciante_id"));
+            recursive_mkdir($config['upload_path']);
+            $this->load->library('upload', $config);
+            $files = $_FILES;
+            $cpt = count($_FILES['file']['name']);
+            $files_location = array();
+            for ($i = 0; $i < $cpt; $i++) {
+                $_FILES['userfile']['name'] = $files['file']['name'][$i];
+                $_FILES['userfile']['type'] = $files['file']['type'][$i];
+                $_FILES['userfile']['tmp_name'] = $files['file']['tmp_name'][$i];
+                $_FILES['userfile']['error'] = $files['file']['error'][$i];
+                $_FILES['userfile']['size'] = $files['file']['size'][$i];
+                $upload = $this->image_upload->upload_resize('userfile', 800, 600, TRUE);
+                if ($upload['success'] !== FALSE) {
+                    $resultado = $this->VitrineModel->inserir_parceiro($upload['content']);
+                    if ($resultado['message'] == 'db_success_partner_insert') {
+                        $files_location[] = array('src' => base_url(UPLOAD_PATH . $upload['content']), 'id' => $resultado['id']);
+                    } else {
+                        $this->image_upload->delete($upload['content']);
+                    }
+                }
+            }
+            echo json_encode($files_location);
+        }
+    }
+
+    public function remover_parceiro() {
+        $id = $this->input->post('id');
+        $resultado = $this->VitrineModel->remover_parceiro($id);
+        if ($resultado['return'] == 'db_success_partner_delete') {
+            $result = $this->image_upload->delete($resultado['localizacao']);
+        }
+        echo isset($result) ? (($result) ? 'TRUE' : 'FALSE' ) : 'FALSE';
+    }
+// #### FIM - PARCEIRO ### //
+    
+
+
+    public function subcategorias() {
+        $categoria_id = $this->input->post('categoria_id');
+        $subcategorias = $this->CategoriaModel->get_subcategorias($categoria_id);
+        echo json_encode($subcategorias);
+    }
+
+    public function salvar_informacoes_foto() {
+        $id_imagem = $this->input->post('image_id');
+        $descricao = $this->input->post('descricao_foto');
+        $tags = split(',', $this->input->post('palavra_chave'));
+        foreach ($tags as $tag) {
+            if (trim($tag) != '')
+                $this->GaleriaModel->inserir_tag($id_imagem, trim($tag));
+        }
+        $this->GaleriaModel->inserir_descricao($id_imagem, trim($descricao));
+    }
+
+    public function visualizar_informacoes_foto() {
+        $id_imagem = $this->input->post('id');
+        $result = $this->GaleriaModel->tags($id_imagem);
+        $nomes = array();
+        if (is_array($result)) {
+            foreach ($result as $tag) {
+                $nomes[] = $tag['nome'];
+            }
+        }
+        $tags = implode(',', $nomes);
+        $informacoes = $this->GaleriaModel->informacao($id_imagem);
+        echo json_encode(array('tags' => $tags, 'descricao' => $informacoes['descricao']));
+    }
+
+}

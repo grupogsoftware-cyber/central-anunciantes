@@ -1,0 +1,1 @@
+Bem vindo ao painel adminsitrativo da sua vitrine virtual.

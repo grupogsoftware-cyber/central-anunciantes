@@ -1,0 +1,20 @@
+p {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 200;
+}
+.portlet-body i {
+    font-size: 30px;
+}
+.btn-submit-dados-iniciais{
+    text-align: center;
+}
+.btn-submit-dados-iniciais button{
+    width: 100%;
+}
+.portlet .form-horizontal .form-actions {
+    padding-left: 0px !important;
+}
+.portlet-body i {
+    font-size: 17px;
+}

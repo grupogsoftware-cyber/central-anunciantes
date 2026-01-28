@@ -1,0 +1,12 @@
+.form-box .header {
+    background: #fdc600;
+}
+.bg-olive {
+    background-color: #fdc600 !important;
+}
+a {
+    color: #222222;
+}
+a:hover, a:active, a:focus {
+    color: #ccc;
+}
